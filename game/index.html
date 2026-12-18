@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a card game of flame, tide, thorn and star</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 C38 16 48 22 48 36 a16 16 0 1 1 -32 0 C16 26 22 20 26 12 C28 18 31 20 33 21 C31 14 31 9 32 4 Z' fill='%23ff7a2f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div id="felt"></div>
+    <div id="table-ring"></div>
+
+    <!-- Opponent strip: portrait, life, ember, hand of card backs, deck -->
+    <header id="opp-bar" class="hero-bar"></header>
+    <section id="opp-board" class="board-row" aria-label="Opponent creatures"></section>
+
+    <!-- Middle band: turn banner, battle log, end-turn button -->
+    <div id="mid-band">
+      <div id="log-panel"><div id="log-lines"></div></div>
+      <div id="turn-banner"></div>
+      <div id="mid-actions">
+        <button id="end-turn" type="button">END TURN <span class="key-hint">Space</span></button>
+        <div id="hint-line"></div>
+      </div>
+    </div>
+
+    <section id="you-board" class="board-row" aria-label="Your creatures"></section>
+    <footer id="you-bar" class="hero-bar"></footer>
+    <section id="you-hand" aria-label="Your hand"></section>
+
+    <div id="fx-layer"></div>
+    <div id="banner-pop"></div>
+
+    <!-- Title / help overlay -->
+    <div id="title-screen" class="overlay">
+      <div class="title-inner">
+        <div class="title-suits" id="title-suits"></div>
+        <h1 class="game-title">EMBERFALL<span>DUEL</span></h1>
+        <p class="title-tag">Outplay Vex, the Ash Broker. Bring his life from <b>30</b> to <b>0</b> before he does the same to you.</p>
+        <div id="title-fan"></div>
+        <div class="how-to">
+          <div class="how-col">
+            <h3>Play cards</h3>
+            <p>Each turn your <b>Ember</b> refills and grows. Click a glowing card (or press <b>1–7</b>) to summon creatures and cast spells.</p>
+          </div>
+          <div class="how-col">
+            <h3>Attack</h3>
+            <p>Click a ready creature, then a target. <b>Guard</b> creatures must be attacked first. <b>Rush</b> creatures strike the turn they arrive.</p>
+          </div>
+          <div class="how-col">
+            <h3>Kindle combos</h3>
+            <p>Chain cards of the same suit in one turn — <span class="suit-flame">Flame</span>, <span class="suit-tide">Tide</span>, <span class="suit-thorn">Thorn</span>, <span class="suit-star">Star</span> — and each Kindled card hits harder.</p>
+          </div>
+        </div>
+        <button id="start-btn" type="button">⚔&nbsp; BEGIN THE DUEL</button>
+        <p class="title-keys">Mouse + keyboard · <b>Space</b> end turn · <b>←/→</b> pick target · <b>Enter</b> confirm · <b>M</b> mute · <b>H</b> help</p>
+      </div>
+    </div>
+
+    <!-- Win / loss overlay -->
+    <div id="end-screen" class="overlay hidden">
+      <canvas id="confetti" width="1280" height="720"></canvas>
+      <div class="end-inner">
+        <div id="end-emblem"></div>
+        <h1 id="end-title">VICTORY</h1>
+        <p id="end-sub"></p>
+        <div id="end-stats"></div>
+        <button id="again-btn" type="button">PLAY AGAIN</button>
+        <p class="title-keys">or press <b>Enter</b></p>
+      </div>
+    </div>
+
+    <button id="mute-btn" type="button" title="Mute (M)">♪</button>
+    <button id="help-btn" type="button" title="Help (H)">?</button>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
